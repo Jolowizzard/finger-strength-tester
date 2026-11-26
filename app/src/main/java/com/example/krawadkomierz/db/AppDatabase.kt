@@ -14,9 +14,10 @@ import kotlinx.coroutines.launch
         TrainingSession::class,
         SessionExercise::class,
         RepeaterSet::class,
-        MaxForceLog::class
+        MaxForceLog::class,
+        InfoDialogStatus::class
     ],
-    version = 1
+    version = 3
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun trainingDao(): TrainingDAO
@@ -33,6 +34,7 @@ abstract class AppDatabase : RoomDatabase() {
                     "krawadkomierz_database"
                 )
                     .addCallback(AppDatabaseCallback(context))
+                    .fallbackToDestructiveMigration(true)
                     .build()
                 INSTANCE = instance
                 instance
@@ -43,9 +45,25 @@ abstract class AppDatabase : RoomDatabase() {
     private class AppDatabaseCallback(
         private val context: Context
     ) : RoomDatabase.Callback() {
+
         override fun onCreate(db: SupportSQLiteDatabase) {
             super.onCreate(db)
-            // Uruchamiamy wstawianie danych testowych w tle tylko przy PIERWSZYM utworzeniu pliku bazy
+            seedTestData()
+        }
+
+        override fun onDestructiveMigration(db: SupportSQLiteDatabase) {
+            super.onDestructiveMigration(db)
+            seedTestData()
+        }
+
+        override fun onOpen(db: SupportSQLiteDatabase) {
+            super.onOpen(db)
+            db.execSQL(
+                "INSERT OR IGNORE INTO info_dialog_status (id, isActive) VALUES (1, 1)"
+            )
+        }
+
+        private fun seedTestData() {
             CoroutineScope(Dispatchers.IO).launch {
                 populateDatabase(getDatabase(context).trainingDao())
             }
@@ -56,7 +74,6 @@ abstract class AppDatabase : RoomDatabase() {
             val dayMs = 24 * 60 * 60 * 1000L
             val hourMs = 60 * 60 * 1000L
 
-            // Przykładowy zestaw pomiarów rozłożonych w czasie (ostatni tydzień)
             val sampleData = listOf(
                 Triple("Rozgrzewka", 25.0f, now - 7 * dayMs),
                 Triple("Max Force Test #1", 30.5f, now - 5 * dayMs),

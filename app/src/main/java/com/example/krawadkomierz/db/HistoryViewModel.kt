@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -23,6 +24,31 @@ class HistoryViewModel (private val repository: TrainingRepository) : ViewModel(
             started = SharingStarted.WhileSubscribed(500),
             initialValue = emptyList()
         )
+
+    private val _dismissedInSession = MutableStateFlow(false)
+
+
+    val shouldShowInfoDialog: StateFlow<Boolean> = combine(
+        repository.infoDialogStatus,
+        _dismissedInSession
+    ) { dbShowDialog, dismissedInSession ->
+        (dbShowDialog == true) && !dismissedInSession
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = false //
+    )
+
+    fun dismissInfoDialogForSession() {
+        _dismissedInSession.value = true
+    }
+
+    fun deactivateInfoDialogForever() {
+        _dismissedInSession.value = true
+        viewModelScope.launch {
+            repository.deactivateInfoDialog()
+        }
+    }
 
     fun selectMode(mode: HistoryMode){
         _selectedMode.value = mode

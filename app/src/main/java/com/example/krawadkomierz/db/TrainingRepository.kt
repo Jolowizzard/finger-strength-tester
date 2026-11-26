@@ -7,6 +7,7 @@ import kotlinx.coroutines.withContext
 class TrainingRepository (private val dao: TrainingDAO){
     val maxForcePoints: Flow<List<MaxForcePoint>> = dao.getMaxForcePointsOverTime()
 
+    val infoDialogStatus: Flow<Boolean?> = dao.getInfoDialogStatus()
     suspend fun saveMaxForceTraining(name: String, notes: String?, maxForceValue: Float) = withContext(Dispatchers.IO) {
         dao.insertFullMaxForceLog(name, notes, maxForceValue)
     }
@@ -17,4 +18,9 @@ class TrainingRepository (private val dao: TrainingDAO){
         dao.deleteSessionExercisesForSession(sessionId)
         dao.deleteTrainingSessionRecord(sessionId)
     }
+
+    suspend fun deactivateInfoDialog() = withContext(Dispatchers.IO) {
+        dao.deactivateInfoDialog()
+    }
+
 }

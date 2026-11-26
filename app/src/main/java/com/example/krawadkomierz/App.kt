@@ -73,7 +73,8 @@ fun App()
         when (currentScreen.value) {
             Screen.HOME -> HomeScreen(
                 onTestClick = { screen -> currentScreen.value = screen },
-                modifier = screenModifier
+                modifier = screenModifier,
+                viewModel = viewModel
             )
             Screen.RFD -> MeasurementScreen(
                 title = "RFD",
