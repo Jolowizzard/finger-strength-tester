@@ -1,5 +1,6 @@
 package com.example.krawadkomierz
 
+import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -12,15 +13,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.krawadkomierz.db.AppDatabase
 import com.example.krawadkomierz.db.HistoryViewModel
 import com.example.krawadkomierz.db.TrainingRepository
 
-enum class Screen { HOME, RFD, MAX_FORCE, REPEATERS, HISTORY, SETTINGS }
+enum class Screen { HOME, RFD, MAX_FORCE, REPEATERS, SETTINGS }
 
 @Composable
 fun App()
@@ -30,13 +30,10 @@ fun App()
     val context = LocalContext.current
     val settings = remember { mutableStateOf(loadSettings(context)) }
     val viewModel: HistoryViewModel = viewModel(
-        factory = object : ViewModelProvider.Factory {
-            @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
-                val application = checkNotNull(extras[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY])
-                val db = AppDatabase.getDatabase(application)
-                val repository = TrainingRepository(db.trainingDao())
-                return HistoryViewModel(repository) as T
+        factory = viewModelFactory {
+            initializer {
+                val db = AppDatabase.getDatabase(context)
+                HistoryViewModel(TrainingRepository(db.trainingDao()))
             }
         }
     )
@@ -49,14 +46,14 @@ fun App()
         bottomBar = {
             NavigationBar {
                 NavigationBarItem(
-                    selected = currentScreen.value != Screen.HISTORY && currentScreen.value != Screen.SETTINGS,
+                    selected = currentScreen.value != Screen.SETTINGS,
                     onClick = { currentScreen.value = Screen.HOME },
                     icon = { Text("🧗‍♀️") },
                     label = { Text("Testy") }
                 )
                 NavigationBarItem(
-                    selected = currentScreen.value == Screen.HISTORY,
-                    onClick = { currentScreen.value = Screen.HISTORY },
+                    selected = false,
+                    onClick = { context.startActivity(Intent(context, HistoryActivity::class.java)) },
                     icon = { Text("🗓️") },
                     label = { Text("Historia") }
                 )
@@ -96,10 +93,7 @@ fun App()
                 settings = settings.value,
                 modifier = screenModifier
             )
-            Screen.HISTORY -> HistoryScreen(
-                modifier = screenModifier,
-                viewModel = viewModel
-            )
+
             Screen.SETTINGS -> SettingsScreen(
                 settings = settings.value,
                 onSettingsChange = { newSettings ->
