@@ -22,7 +22,7 @@ interface TrainingDAO {
     @Insert
     suspend fun insertInfoDialogStatus(status: InfoDialogStatus): Long
 
-    @Query(" UPDATE info_dialog_status SET isActive = false WHERE id = 1 ")
+    @Query(" UPDATE info_dialog_status SET isActive = 0 WHERE id = 1 ")
     suspend fun deactivateInfoDialog()
 
     @Query("SELECT isActive FROM info_dialog_status LIMIT 1")

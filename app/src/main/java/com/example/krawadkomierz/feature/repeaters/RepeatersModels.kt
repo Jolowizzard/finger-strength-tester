@@ -1,6 +1,6 @@
 package com.example.krawadkomierz.feature.repeaters
 
-import com.example.krawadkomierz.feature.main.AppSettings
+import com.example.krawadkomierz.feature.settings.AppSettings
 
 enum class TrainingPhase {
     READY, COUNTDOWN, WORK, REST, DONE;

@@ -8,14 +8,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import com.example.krawadkomierz.core.designsystem.ui.theme.KrawądkomierzTheme
+import com.example.krawadkomierz.core.designsystem.ui.theme.KrawadkomierzTheme
 
 class HistoryActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            KrawądkomierzTheme {
+            KrawadkomierzTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     HistoryScreen(
                         modifier = Modifier.padding(innerPadding)

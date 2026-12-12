@@ -22,7 +22,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.krawadkomierz.core.db.MaxForcePoint
-import com.example.krawadkomierz.core.designsystem.ui.theme.KrawądkomierzTheme
+import com.example.krawadkomierz.core.designsystem.ui.theme.KrawadkomierzTheme
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -101,7 +101,7 @@ internal fun MeasurementDetailCard(
 @Preview(showBackground = true)
 @Composable
 private fun MeasurementDetailCardPreview() {
-    KrawądkomierzTheme {
+    KrawadkomierzTheme {
         MeasurementDetailCard(
             point = MaxForcePoint(
                 sessionId = 1L,

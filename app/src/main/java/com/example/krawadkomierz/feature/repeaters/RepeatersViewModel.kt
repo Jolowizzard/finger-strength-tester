@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.krawadkomierz.feature.main.AppSettings
+import com.example.krawadkomierz.feature.settings.AppSettings
 import com.example.krawadkomierz.core.designsystem.MAX_CHART_POINTS
 import com.example.krawadkomierz.feature.training.TrainingTonePlayer
 import com.example.krawadkomierz.feature.training.countDownSeconds

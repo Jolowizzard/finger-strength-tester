@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.example.krawadkomierz.core.designsystem.ui.theme.KrawądkomierzTheme
+import com.example.krawadkomierz.core.designsystem.ui.theme.KrawadkomierzTheme
 import com.example.krawadkomierz.feature.main.App
 
 class MainActivity : ComponentActivity() {
@@ -12,7 +12,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            KrawądkomierzTheme {
+            KrawadkomierzTheme {
                 App()
             }
         }

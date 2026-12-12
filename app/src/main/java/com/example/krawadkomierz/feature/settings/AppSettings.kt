@@ -1,4 +1,4 @@
-package com.example.krawadkomierz.feature.main
+package com.example.krawadkomierz.feature.settings
 
 import android.content.Context
 import androidx.core.content.edit

@@ -20,6 +20,8 @@ import com.example.krawadkomierz.feature.measurement.MeasurementConfig
 import com.example.krawadkomierz.feature.measurement.MeasurementScreen
 import com.example.krawadkomierz.feature.repeaters.RepeatersScreen
 import com.example.krawadkomierz.feature.settings.SettingsScreen
+import com.example.krawadkomierz.feature.settings.loadSettings
+import com.example.krawadkomierz.feature.settings.saveSettings
 
 enum class Screen { HOME, RFD, MAX_FORCE, REPEATERS, SETTINGS }
 

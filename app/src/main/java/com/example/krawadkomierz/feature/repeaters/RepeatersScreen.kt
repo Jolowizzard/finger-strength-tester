@@ -23,7 +23,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.krawadkomierz.core.designsystem.Dynamometer
 import com.example.krawadkomierz.core.designsystem.DynamometerStatus
 import com.example.krawadkomierz.core.designsystem.rememberDynamometer
-import com.example.krawadkomierz.feature.main.AppSettings
+import com.example.krawadkomierz.feature.settings.AppSettings
 import com.example.krawadkomierz.feature.training.PrimaryForceReadout
 import com.example.krawadkomierz.core.designsystem.SAMPLE_INTERVAL_MS
 import com.example.krawadkomierz.feature.training.TrainingActionButton
