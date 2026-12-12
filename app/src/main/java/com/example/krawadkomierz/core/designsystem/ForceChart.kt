@@ -15,9 +15,10 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.krawadkomierz.feature.main.MAX_POINTS
-import com.example.krawadkomierz.feature.main.SAMPLE_INTERVAL_MS
 import kotlin.math.ceil
+
+const val MAX_CHART_POINTS = 200
+const val SAMPLE_INTERVAL_MS = 50L
 
 @Composable
 fun ForceChart(
@@ -50,12 +51,12 @@ fun ForceChart(
         val bottom = size.height - 36.dp.toPx()
         val plotWidth = right - left
         val plotHeight = bottom - top
-        val stepX = plotWidth / (MAX_POINTS - 1)
+        val stepX = plotWidth / (MAX_CHART_POINTS - 1)
 
         //czas
         val firstSample = sampleCount - readings.size
         val startTime = firstSample * secondsPerSample
-        val windowSeconds = (MAX_POINTS - 1) * secondsPerSample
+        val windowSeconds = (MAX_CHART_POINTS - 1) * secondsPerSample
 
         // pomocnicze
         fun yOf(kg: Float) = bottom - kg / maxForce * plotHeight

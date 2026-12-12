@@ -1,4 +1,4 @@
-package com.example.krawadkomierz.feature.main
+package com.example.krawadkomierz.feature.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,6 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.krawadkomierz.feature.main.AppSettings
 
 @Composable
 fun SettingsScreen(settings: AppSettings, onSettingsChange: (AppSettings) -> Unit, modifier: Modifier = Modifier) {
