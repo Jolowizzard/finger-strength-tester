@@ -1,4 +1,4 @@
-package com.example.krawadkomierz
+package com.example.krawadkomierz.feature.history
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -9,7 +9,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.krawadkomierz.db.HistoryMode
+import com.example.krawadkomierz.core.db.HistoryMode
 
 @Composable
 fun HistoryModeSelector(

@@ -1,4 +1,4 @@
-package com.example.krawadkomierz.db
+package com.example.krawadkomierz.core.db
 import androidx.room.ColumnInfo
 
 data class MaxForcePoint(

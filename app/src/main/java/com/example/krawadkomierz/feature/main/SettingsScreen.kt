@@ -1,4 +1,4 @@
-package com.example.krawadkomierz
+package com.example.krawadkomierz.feature.main
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

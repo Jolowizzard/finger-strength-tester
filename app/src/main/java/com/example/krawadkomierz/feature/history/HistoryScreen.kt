@@ -1,4 +1,4 @@
-package com.example.krawadkomierz
+package com.example.krawadkomierz.feature.history
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -31,14 +31,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.krawadkomierz.db.HistoryViewModel
-import com.example.krawadkomierz.db.MaxForcePoint
-import com.example.krawadkomierz.ui.theme.KrawądkomierzTheme
+import com.example.krawadkomierz.core.db.HistoryViewModel
+import com.example.krawadkomierz.core.db.MaxForcePoint
+import com.example.krawadkomierz.core.designsystem.ui.theme.KrawądkomierzTheme
 import androidx.compose.ui.graphics.Color
 import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberBottom
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberStart
-import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLine
 import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLineCartesianLayer
 import com.patrykandpatrick.vico.compose.cartesian.marker.rememberDefaultCartesianMarker
 import com.patrykandpatrick.vico.compose.cartesian.rememberCartesianChart
@@ -58,8 +57,7 @@ import java.util.Locale
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberUpdatedState
-import com.example.krawadkomierz.db.HistoryMode
-import kotlinx.coroutines.selects.select
+import com.example.krawadkomierz.core.db.HistoryMode
 
 @Composable
 fun VicoHistoryChart(

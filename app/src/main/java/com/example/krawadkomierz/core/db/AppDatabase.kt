@@ -1,4 +1,4 @@
-package com.example.krawadkomierz.db
+package com.example.krawadkomierz.core.db
 
 import android.content.Context
 import androidx.room.Database
@@ -44,7 +44,7 @@ abstract class AppDatabase : RoomDatabase() {
 
     private class AppDatabaseCallback(
         private val context: Context
-    ) : RoomDatabase.Callback() {
+    ) : Callback() {
 
         override fun onCreate(db: SupportSQLiteDatabase) {
             super.onCreate(db)

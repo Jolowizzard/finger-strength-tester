@@ -1,10 +1,11 @@
-package com.example.krawadkomierz
+package com.example.krawadkomierz.app
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.example.krawadkomierz.ui.theme.KrawądkomierzTheme
+import com.example.krawadkomierz.core.designsystem.ui.theme.KrawądkomierzTheme
+import com.example.krawadkomierz.feature.main.App
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

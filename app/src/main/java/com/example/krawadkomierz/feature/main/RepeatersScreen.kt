@@ -1,4 +1,4 @@
-package com.example.krawadkomierz
+package com.example.krawadkomierz.feature.main
 
 import android.media.AudioManager
 import android.media.ToneGenerator
@@ -27,6 +27,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.krawadkomierz.core.designsystem.DynamometerStatus
+import com.example.krawadkomierz.core.designsystem.ForceChart
+import com.example.krawadkomierz.core.designsystem.rememberDynamometer
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -146,7 +149,7 @@ fun RepeatersScreen(
                     sampleCount = sampleCount.value,
                     zoneLowKg = lowKg,
                     zoneHighKg = highKg,
-                    modifier = Modifier.fillMaxWidth().height(220.dp) .padding(8.dp)
+                    modifier = Modifier.fillMaxWidth().height(220.dp).padding(8.dp)
                 )
             }
             Spacer(modifier = Modifier.height(16.dp))

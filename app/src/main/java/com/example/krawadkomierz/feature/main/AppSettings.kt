@@ -1,4 +1,4 @@
-package com.example.krawadkomierz
+package com.example.krawadkomierz.feature.main
 
 import android.content.Context
 data class AppSettings(

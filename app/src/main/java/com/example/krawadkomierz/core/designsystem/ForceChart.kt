@@ -1,4 +1,4 @@
-package com.example.krawadkomierz
+package com.example.krawadkomierz.core.designsystem
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.material3.MaterialTheme
@@ -15,6 +15,8 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.krawadkomierz.feature.main.MAX_POINTS
+import com.example.krawadkomierz.feature.main.SAMPLE_INTERVAL_MS
 import kotlin.math.ceil
 
 @Composable

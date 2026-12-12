@@ -1,4 +1,4 @@
-package com.example.krawadkomierz.db
+package com.example.krawadkomierz.core.db
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow

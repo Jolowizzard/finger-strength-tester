@@ -1,4 +1,4 @@
-package com.example.krawadkomierz
+package com.example.krawadkomierz.feature.main
 
 import android.content.Intent
 import androidx.activity.compose.BackHandler
@@ -16,9 +16,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.krawadkomierz.db.AppDatabase
-import com.example.krawadkomierz.db.HistoryViewModel
-import com.example.krawadkomierz.db.TrainingRepository
+import com.example.krawadkomierz.feature.history.HistoryActivity
+import com.example.krawadkomierz.core.db.AppDatabase
+import com.example.krawadkomierz.core.db.HistoryViewModel
+import com.example.krawadkomierz.core.db.TrainingRepository
 
 enum class Screen { HOME, RFD, MAX_FORCE, REPEATERS, SETTINGS }
 

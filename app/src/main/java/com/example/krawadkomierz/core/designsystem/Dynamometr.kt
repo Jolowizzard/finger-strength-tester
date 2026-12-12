@@ -1,4 +1,4 @@
-package com.example.krawadkomierz
+package com.example.krawadkomierz.core.designsystem
 
 import android.Manifest
 import android.bluetooth.BluetoothManager

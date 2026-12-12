@@ -1,4 +1,4 @@
-package com.example.krawadkomierz.ui.theme
+package com.example.krawadkomierz.core.designsystem.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
