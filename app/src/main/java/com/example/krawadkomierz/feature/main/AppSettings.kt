@@ -1,6 +1,7 @@
 package com.example.krawadkomierz.feature.main
 
 import android.content.Context
+import androidx.core.content.edit
 data class AppSettings(
     val countdownSeconds: Int = 3,
     val maxTestSeconds: Int = 7,
@@ -15,31 +16,41 @@ data class AppSettings(
 
 fun loadSettings(context: Context): AppSettings {
     val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
-    val defaults = AppSettings()
+    val (
+        defaultCountdownSeconds,
+        defaultMaxTestSeconds,
+        defaultRfdTestSeconds,
+        defaultUserMaxKg,
+        defaultTargetPercent,
+        defaultMarginPercent,
+        defaultWorkSeconds,
+        defaultRestSeconds,
+        defaultRepetitions,
+    ) = AppSettings()
     return AppSettings(
-        countdownSeconds = prefs.getInt("countdown_seconds", defaults.countdownSeconds),
-        maxTestSeconds = prefs.getInt("max_test_seconds", defaults.maxTestSeconds),
-        rfdTestSeconds = prefs.getInt("rfd_test_seconds", defaults.rfdTestSeconds),
-        userMaxKg = prefs.getInt("user_max_kg", defaults.userMaxKg),
-        targetPercent = prefs.getInt("target_percent", defaults.targetPercent),
-        marginPercent = prefs.getInt("margin_percent", defaults.marginPercent),
-        workSeconds = prefs.getInt("work_seconds", defaults.workSeconds),
-        restSeconds = prefs.getInt("rest_seconds", defaults.restSeconds),
-        repetitions = prefs.getInt("repetitions", defaults.repetitions),
+        countdownSeconds = prefs.getInt("countdown_seconds", defaultCountdownSeconds),
+        maxTestSeconds = prefs.getInt("max_test_seconds", defaultMaxTestSeconds),
+        rfdTestSeconds = prefs.getInt("rfd_test_seconds", defaultRfdTestSeconds),
+        userMaxKg = prefs.getInt("user_max_kg", defaultUserMaxKg),
+        targetPercent = prefs.getInt("target_percent", defaultTargetPercent),
+        marginPercent = prefs.getInt("margin_percent", defaultMarginPercent),
+        workSeconds = prefs.getInt("work_seconds", defaultWorkSeconds),
+        restSeconds = prefs.getInt("rest_seconds", defaultRestSeconds),
+        repetitions = prefs.getInt("repetitions", defaultRepetitions),
     )
 }
 
 fun saveSettings(context: Context, settings: AppSettings) {
     val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
-    prefs.edit()
-        .putInt("countdown_seconds", settings.countdownSeconds)
-        .putInt("max_test_seconds", settings.maxTestSeconds)
-        .putInt("rfd_test_seconds", settings.rfdTestSeconds)
-        .putInt("user_max_kg", settings.userMaxKg)
-        .putInt("target_percent", settings.targetPercent)
-        .putInt("margin_percent", settings.marginPercent)
-        .putInt("work_seconds", settings.workSeconds)
-        .putInt("rest_seconds", settings.restSeconds)
-        .putInt("repetitions", settings.repetitions)
-        .apply()
+    prefs.edit {
+        putInt("countdown_seconds", settings.countdownSeconds)
+        putInt("max_test_seconds", settings.maxTestSeconds)
+        putInt("rfd_test_seconds", settings.rfdTestSeconds)
+        putInt("user_max_kg", settings.userMaxKg)
+        putInt("target_percent", settings.targetPercent)
+        putInt("margin_percent", settings.marginPercent)
+        putInt("work_seconds", settings.workSeconds)
+        putInt("rest_seconds", settings.restSeconds)
+        putInt("repetitions", settings.repetitions)
+    }
 }

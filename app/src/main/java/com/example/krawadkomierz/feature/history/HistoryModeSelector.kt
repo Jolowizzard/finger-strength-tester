@@ -15,9 +15,9 @@ import com.example.krawadkomierz.core.db.HistoryMode
 fun HistoryModeSelector(
     selectedMode: HistoryMode,
     onModeSelected: (HistoryMode) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
-    var expanded by remember { mutableStateOf(false) }
+    var expanded by remember { mutableStateOf(value = false) }
 
     Box(
         modifier = modifier,
@@ -47,7 +47,7 @@ fun HistoryModeSelector(
         expanded = expanded,
         onDismissRequest = { expanded = false }
     ) {
-        HistoryMode.values().forEach { mode ->
+        HistoryMode.entries.forEach { mode ->
             DropdownMenuItem(
                 text = { Text(mode.label) },
                 onClick = {

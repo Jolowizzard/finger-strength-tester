@@ -36,7 +36,7 @@ fun App()
                 val db = AppDatabase.getDatabase(context)
                 HistoryViewModel(TrainingRepository(db.trainingDao()))
             }
-        }
+        },
     )
     BackHandler(enabled = currentScreen.value != Screen.HOME) {
         currentScreen.value = Screen.HOME
@@ -50,19 +50,19 @@ fun App()
                     selected = currentScreen.value != Screen.SETTINGS,
                     onClick = { currentScreen.value = Screen.HOME },
                     icon = { Text("🧗‍♀️") },
-                    label = { Text("Testy") }
+                    label = { Text("Testy") },
                 )
                 NavigationBarItem(
                     selected = false,
                     onClick = { context.startActivity(Intent(context, HistoryActivity::class.java)) },
                     icon = { Text("🗓️") },
-                    label = { Text("Historia") }
+                    label = { Text("Historia") },
                 )
                 NavigationBarItem(
                     selected = currentScreen.value == Screen.SETTINGS,
                     onClick = { currentScreen.value = Screen.SETTINGS },
                     icon = { Text("⚙️") },
-                    label = { Text("Ustawienia") }
+                    label = { Text("Ustawienia") },
                 )
             }
         },
@@ -72,7 +72,7 @@ fun App()
             Screen.HOME -> HomeScreen(
                 onTestClick = { screen -> currentScreen.value = screen },
                 modifier = screenModifier,
-                viewModel = viewModel
+                viewModel = viewModel,
             )
             Screen.RFD -> MeasurementScreen(
                 title = "RFD",
@@ -80,7 +80,7 @@ fun App()
                 countdownSeconds = settings.value.countdownSeconds,
                 testSeconds = settings.value.rfdTestSeconds,
                 modifier = screenModifier,
-                viewModel = viewModel
+                viewModel = viewModel,
             )
             Screen.MAX_FORCE -> MeasurementScreen(
                 title = "Max Force",
@@ -88,11 +88,11 @@ fun App()
                 countdownSeconds = settings.value.countdownSeconds,
                 testSeconds = settings.value.maxTestSeconds,
                 modifier = screenModifier,
-                viewModel = viewModel
+                viewModel = viewModel,
             )
             Screen.REPEATERS -> RepeatersScreen(
                 settings = settings.value,
-                modifier = screenModifier
+                modifier = screenModifier,
             )
 
             Screen.SETTINGS -> SettingsScreen(
@@ -101,8 +101,9 @@ fun App()
                     settings.value = newSettings
                     saveSettings(context, newSettings)
                 },
-                modifier = screenModifier
+                modifier = screenModifier,
             )
         }
-    })
+    }
+)
 }

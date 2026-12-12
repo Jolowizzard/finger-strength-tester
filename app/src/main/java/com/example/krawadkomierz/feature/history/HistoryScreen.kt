@@ -63,7 +63,7 @@ import com.example.krawadkomierz.core.db.HistoryMode
 fun VicoHistoryChart(
     points: List<MaxForcePoint>,
     onPointSelected: (MaxForcePoint) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     if (points.isEmpty()) return
 
@@ -80,7 +80,7 @@ fun VicoHistoryChart(
         modelProducer.runTransaction {
             lineSeries {
                 series(
-                    x = points.mapIndexed { index, _ -> index },
+                    x = points.indices.toList(),
                     y = points.map { it.maxForce }
                 )
             }
@@ -152,7 +152,7 @@ fun VicoHistoryChart(
 fun MeasurementDetailCard(
     point: MaxForcePoint,
     onDeleteClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val fullDateFormatter = remember { SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault()) }
 
@@ -232,7 +232,7 @@ fun HistoryScreen(
     var pointToDelete by remember { mutableStateOf<MaxForcePoint?>(null) }
 
     // Zmienna pilnująca, by automatycznie zaznaczyć najnowszy punkt tylko przy pierwszym załadowaniu
-    var hasInitialSelectionBeenMade by remember { mutableStateOf(false) }
+    var hasInitialSelectionBeenMade by remember { mutableStateOf(value = false) }
 
     LaunchedEffect(points) {
         if (points.isNotEmpty() && !hasInitialSelectionBeenMade) {

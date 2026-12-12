@@ -16,5 +16,5 @@ data class TrainingSession(
     val date: Long,
 
     @ColumnInfo(name = "notes")
-    val notes: String? = null
+    val notes: String? = null,
 )
